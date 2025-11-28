@@ -10,38 +10,36 @@ const postcss = require('gulp-postcss');
 const autoprefixer = require('autoprefixer');
 const cssnano = require('cssnano');
 
+const paths = {
+  scss: 'scss/**/*.scss',
+  cssDest: 'dist/css',
+};
+
 function buildCss() {
   return gulp
-    .src(['scss/*.scss'])
+    .src('scss/*.scss')
     .pipe(sourcemaps.init())
     .pipe(sass().on('error', sass.logError))
-    .pipe(
-      postcss([
-        autoprefixer({
-          browsers: [
-            'Chrome >= 35',
-            'Firefox >= 38',
-            'Edge >= 12',
-            'Explorer >= 10',
-            'iOS >= 8',
-            'Safari >= 8',
-            'Android 2.3',
-            'Android >= 4',
-            'Opera >= 12',
-          ],
-        }),
-      ])
-    )
-    .pipe(sourcemaps.write())
-    .pipe(gulp.dest('css/'))
+    .pipe(postcss([autoprefixer()]))
+    .pipe(sourcemaps.write('.'))
+    .pipe(gulp.dest(paths.cssDest))
     .pipe(postcss([cssnano()]))
     .pipe(rename({ suffix: '.min' }))
-    .pipe(gulp.dest('css/'));
+    .pipe(gulp.dest(paths.cssDest))
+    .pipe(browserSync.stream());
 }
 
-function watcher() {
-  gulp.watch(['scss/*.scss'], gulp.series(buildCss));
+function serve() {
+  browserSync.init({
+    server: {
+      baseDir: './',
+    },
+    open: false,
+  });
+
+  gulp.watch(paths.scss, buildCss);
+  gulp.watch('./*.html').on('change', browserSync.reload);
 }
 
-exports.watch = gulp.series(buildCss, watcher);
-exports.default = gulp.series(buildCss);
+exports.build = buildCss;
+exports.default = gulp.series(buildCss, serve);

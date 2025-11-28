@@ -1,0 +1,32 @@
+# EditorConfig helps developers define and maintain consistent
+# coding styles between different editors and IDEs.
+root = true
+
+# Default settings for all files
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 2
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# HTML files
+[*.html]
+indent_size = 2
+
+# JavaScript files
+[*.js]
+indent_size = 2
+
+# SCSS files
+[*.scss]
+indent_size = 2
+
+# JSON (usually strict formatting)
+[*.json]
+indent_size = 2
+
+# Markdown (don't strip trailing whitespace — needed sometimes)
+[*.md]
+trim_trailing_whitespace = false

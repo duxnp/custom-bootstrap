@@ -7,7 +7,7 @@
   "features": {
     "ghcr.io/devcontainers-extra/features/gulp-cli:2": {}
   },
-  "postCreateCommand": "npm install",
+  "postCreateCommand": "npm install -g gulp-cli && npm install",
   "customizations": {
     "vscode": {
       "extensions": [
