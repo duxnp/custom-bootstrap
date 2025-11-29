@@ -1,7 +1,5 @@
 import { defineConfig } from 'vite'
 import autoprefixer from 'autoprefixer'
-import fs from 'fs'
-import path from 'path'
 
 export default defineConfig({
   css: {
@@ -31,18 +29,22 @@ export default defineConfig({
     },
   },
   build: {
+    // CSS-focused output configuration
+    cssCodeSplit: false,
     sourcemap: true,
-    outDir: 'css',
-    emptyOutDir: false,
+    minify: false,
+    emptyOutDir: true,
+    outDir: 'dist',
     lib: {
       entry: 'src/theme.scss',
-      formats: ['es']
+      formats: ['es'],
+      fileName: () => 'theme.js'
     },
     rollupOptions: {
+      input: 'src/theme.scss',
       output: {
-        assetFileNames: '[name].[ext]',
+        assetFileNames: 'theme.[ext]',
       },
-      external: [],
     },
   },
 })
