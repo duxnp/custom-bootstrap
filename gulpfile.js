@@ -9,24 +9,34 @@ const rename = require('gulp-rename');
 const postcss = require('gulp-postcss');
 const autoprefixer = require('autoprefixer');
 const cssnano = require('cssnano');
+const cleanCss = require('gulp-clean-css');
+const browserSync = require('browser-sync').create();
+const filter = require('gulp-filter');
 
 const paths = {
-  scss: 'scss/**/*.scss',
-  cssDest: 'dist/css',
+  scss: 'src/scss/**/*.scss',
+  cssDest: 'dist/css/',
 };
 
+const cssFilter = filter('**/*.css', { restore: true });
+
 function buildCss() {
-  return gulp
-    .src('scss/*.scss')
-    .pipe(sourcemaps.init())
-    .pipe(sass().on('error', sass.logError))
-    .pipe(postcss([autoprefixer()]))
-    .pipe(sourcemaps.write('.'))
-    .pipe(gulp.dest(paths.cssDest))
-    .pipe(postcss([cssnano()]))
-    .pipe(rename({ suffix: '.min' }))
-    .pipe(gulp.dest(paths.cssDest))
-    .pipe(browserSync.stream());
+  return (
+    gulp
+      .src('src/scss/theme.scss')
+      .pipe(sourcemaps.init())
+      .pipe(sass().on('error', sass.logError))
+      .pipe(postcss([autoprefixer()]))
+      .pipe(sourcemaps.write('.'))
+      .pipe(gulp.dest(paths.cssDest))
+      .pipe(cssFilter)
+      // .pipe(postcss([cssnano()]))
+      .pipe(cleanCss())
+      .pipe(rename({ suffix: '.min' }))
+      .pipe(cssFilter.restore)
+      .pipe(gulp.dest(paths.cssDest))
+  );
+  // .pipe(browserSync.stream());
 }
 
 function serve() {
@@ -37,7 +47,7 @@ function serve() {
     open: false,
   });
 
-  gulp.watch(paths.scss, buildCss);
+  gulp.watch('./src/**/*.*', buildCss);
   gulp.watch('./*.html').on('change', browserSync.reload);
 }
 

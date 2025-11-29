@@ -1,8 +1,7 @@
 {
   "name": "bootstrap",
   "private": true,
-  "version": "0.0.0",
-  "type": "module",
+  "version": "0.0.1",
   "scripts": {
     "dev": "vite",
     "build": "vite build && npm run minify",
@@ -16,6 +15,7 @@
     "browser-sync": "^3.0.4",
     "cssnano": "^7.1.2",
     "gulp": "^5.0.1",
+    "gulp-filter": "^9.0.1",
     "gulp-postcss": "^10.0.0",
     "gulp-rename": "^2.1.0",
     "gulp-sass": "^6.0.1",
@@ -23,5 +23,8 @@
     "postcss": "^8.5.6",
     "prettier": "^3.7.1",
     "sass": "^1.94.2"
+  },
+  "dependencies": {
+    "gulp-clean-css": "^4.3.0"
   }
 }
