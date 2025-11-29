@@ -1,24 +1,27 @@
-// TODO: convert to ECMAScript module syntax after I get this working
-// import dartSass from 'sass';
-// import gulpSass from 'gulp-sass';
-// const sass = gulpSass(dartSass);
-const gulp = require('gulp');
-const sass = require('gulp-sass')(require('sass'));
-const sourcemaps = require('gulp-sourcemaps');
-const rename = require('gulp-rename');
-const postcss = require('gulp-postcss');
-const autoprefixer = require('autoprefixer');
-const cssnano = require('cssnano');
-const cleanCss = require('gulp-clean-css');
-const browserSync = require('browser-sync').create();
-const del = require('del');
+import gulp from 'gulp';
+import gulpSass from 'gulp-sass';
+import dartSass from 'sass';
+import sourcemaps from 'gulp-sourcemaps';
+import rename from 'gulp-rename';
+import postcss from 'gulp-postcss';
+import autoprefixer from 'autoprefixer';
+import cssnano from 'cssnano';
+import browserSyncPkg from 'browser-sync';
+import { deleteAsync } from 'del';
+
+const sass = gulpSass(dartSass);
+const browserSync = browserSyncPkg.create();
 
 const paths = {
   scss: 'src/scss/**/*.scss',
   cssDest: 'dist/css/',
 };
 
-function buildCss() {
+export function clean() {
+  return deleteAsync(['dist/**', '!dist']);
+}
+
+export function buildCss() {
   return gulp
     .src('src/scss/theme.scss')
     .pipe(sourcemaps.init())
@@ -26,22 +29,18 @@ function buildCss() {
     .pipe(postcss([autoprefixer()]))
     .pipe(sourcemaps.write('.'))
     .pipe(gulp.dest(paths.cssDest))
-    .on('end', minifyCss);
-  // .pipe(browserSync.stream());
+    .pipe(browserSync.stream());
 }
 
-function minifyCss() {
-  return (
-    gulp
-      .src('dist/css/theme.css')
-      // .pipe(postcss([cssnano()]))
-      .pipe(cleanCss())
-      .pipe(rename({ suffix: '.min' }))
-      .pipe(gulp.dest(paths.cssDest))
-  );
+export function minifyCss() {
+  return gulp
+    .src('dist/css/theme.css')
+    .pipe(postcss([cssnano()]))
+    .pipe(rename({ suffix: '.min' }))
+    .pipe(gulp.dest(paths.cssDest));
 }
 
-function serve() {
+export function serve() {
   browserSync.init({
     server: {
       baseDir: './',
@@ -53,9 +52,5 @@ function serve() {
   gulp.watch('./*.html').on('change', browserSync.reload);
 }
 
-function clean() {
-  return del(['dist/**', '!dist']);
-}
-
-exports.build = gulp.series(clean, buildCss);
-exports.default = gulp.series(clean, buildCss, serve);
+export const build = gulp.series(clean, buildCss, minifyCss);
+export default gulp.series(clean, buildCss, serve);

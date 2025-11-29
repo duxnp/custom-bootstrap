@@ -4,11 +4,8 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build && npm run minify",
-    "minify": "postcss dist/theme.css -m -o dist/theme.min.css --use cssnano",
-    "watch": "vite build --watch",
-    "preview": "vite preview"
+    "dev": "npx gulp",
+    "build": "npx gulp build"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.22",
@@ -24,8 +21,5 @@
     "postcss": "^8.5.6",
     "prettier": "^3.7.1",
     "sass": "^1.94.2"
-  },
-  "dependencies": {
-    "gulp-clean-css": "^4.3.0"
   }
 }
