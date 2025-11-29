@@ -13,7 +13,8 @@
         "esbenp.prettier-vscode"
       ]
     }
-  }
+  },
+  "postCreateCommand": "npm install"
   // targeted volume mount
   // "remoteUser": "node",
   // "mounts": [
